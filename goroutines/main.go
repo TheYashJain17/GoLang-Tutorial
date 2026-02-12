@@ -128,7 +128,7 @@ func main() {
 		doesnt wait for the go routines because main function itself is a goroutine , so we have to manually wait for the go routines to see the result
 		thats why we have wait groups in the golang , but for now we are using time.sleep so that main function can wait and we can see the result.
 		If we wont put the time.sleep go routines will fire as soon as we will run the code but main function execution will be completed so we wont
-		see any result.
+		see any result as upon the completion of main function all the GoRoutines will be killed.
 
 		Lets see another example with a for loop
 
