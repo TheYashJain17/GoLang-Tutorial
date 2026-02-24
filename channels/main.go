@@ -195,7 +195,8 @@ func main() {
 
 }
 
-func emailSender(emailChan chan string, doneChan chan bool) {
+// func emailSender(emailChan chan string, doneChan chan bool) {
+func emailSender(emailChan <-chan string, doneChan chan<- bool) { // if we want to increase the type safety here like in case of channels we can specially define the type of channel like whether the channel is send only channel or is it receive only channel , this could be specify simply ny the approach we follow to put a value inside a channel and to extract a value from the channel so if we are writing chanName <- chan string so this means we can only extract the value from the channel so it is a receive only channel similarly if we write chanName chan <- boolean so it means this is a send only channel which means we can only put value inside this channel , this just helps us to make some errors just type safety thing.
 
 	// defer doneChan <- true  cannot directly do this because defer should be use with functions calls
 
